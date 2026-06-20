@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Échecs &amp; Vidéo · Prototype</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="desk">
+    <header class="desk__header">
+      <h1>Échecs <span class="amp">&amp;</span> Vidéo</h1>
+      <p class="eyebrow">Prototype local · partie en pass-and-play, sans serveur</p>
+    </header>
+
+    <p id="status" class="status" role="status">Trait aux blancs</p>
+
+    <div class="board-row">
+      <div class="board-frame">
+        <canvas id="board" width="480" height="480" aria-label="Échiquier"></canvas>
+      </div>
+
+      <aside class="scoresheet">
+        <h2>Coups</h2>
+        <div class="scoresheet__scroll">
+          <table>
+            <tbody id="moveList"></tbody>
+          </table>
+        </div>
+      </aside>
+    </div>
+
+    <div class="controls">
+      <button id="newGameBtn" class="btn btn--ghost" type="button">Nouvelle partie</button>
+      <div class="controls__record">
+        <span id="recIndicator" class="rec-indicator" hidden>
+          <span class="rec-dot"></span>
+          <span id="recTimer">00:00</span>
+        </span>
+        <button id="recordBtn" class="btn btn--primary" type="button">Démarrer l'enregistrement</button>
+        <button id="endBtn" class="btn btn--danger" type="button" disabled>Terminer la partie</button>
+      </div>
+    </div>
+
+    <section id="downloadSection" class="downloads" hidden>
+      <h2>Partie enregistrée</h2>
+      <p>Téléchargez les deux fichiers ci-dessous et envoyez-les à votre professeur.</p>
+      <div class="downloads__row">
+        <a id="videoLink" class="btn btn--primary" download>Télécharger la vidéo (.webm)</a>
+        <a id="pgnLink" class="btn btn--ghost" download>Télécharger le PGN</a>
+      </div>
+    </section>
+
+    <p id="warning" class="warning" hidden>
+      Votre navigateur ne supporte pas l'enregistrement vidéo (MediaRecorder). Essayez avec une version récente de Chrome, Edge ou Firefox.
+    </p>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
